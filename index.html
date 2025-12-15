@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>for eepy tersayang</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+      /* CSS STYLING */
+      body {
+        font-family: "Nunito", sans-serif;
+        background: linear-gradient(135deg, #ffe6e6, #ffccd5);
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #4a4a4a;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 350px;
+        width: 90%;
+        position: relative;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        color: #ff4d6d;
+      }
+      p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-bottom: 15px;
+      }
+
+      .btn {
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+        margin: 5px;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+      .btn-secondary {
+        background-color: #ffb3c1;
+        color: #fff;
+      }
+
+      /* Sections Logic */
+      .section {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+      .active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Khusus tombol Yes/No */
+      .btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* Input Password */
+      .pass-input {
+        width: 80%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 2px solid #ffccd5;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      /* Surat Scroll */
+      .letter-content {
+        max-height: 200px;
+        overflow-y: auto;
+        text-align: left;
+        padding: 10px;
+        background: #fff0f3;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        white-space: pre-wrap; /* Agar enter terbaca */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="page1" class="section active">
+        <h1>ALOOO EEPY SAYANG</h1>
+        <img src="senang.gif" alt="Cute Cat" />
+        <p>Aku ada sesuatu buat kamu...<br />Klik tombol di bawah ya!</p>
+        <button class="btn" onclick="nextPage('page2')">Tap ❤️</button>
+      </div>
+
+      <div id="page2" class="section">
+        <img
+          src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+          alt="Us"
+        />
+        <p>
+          aku sayang banget sama eepy :3 <br />aku bersyukur banget punya eepy
+          dihidupku.
+        </p>
+        <p style="font-size: 0.8rem; color: #888">
+          i love u so much my istriii.... &lt;3
+        </p>
+        <button class="btn" onclick="nextPage('page3')">Next ➡️</button>
+      </div>
+
+      <div id="page3" class="section">
+        <h1 id="q-text">eepy sayang aku ga?</h1>
+        <img id="q-img" src="menunggu.webp" alt="Asking" />
+        <div class="btn-group">
+          <button id="yesBtn" class="btn" onclick="finishQuestion()">
+            YES
+          </button>
+          <button id="noBtn" class="btn btn-secondary" onclick="noClicked()">
+            NO
+          </button>
+        </div>
+      </div>
+
+      <div id="page4" class="section">
+        <h1>YEYYY! I LOVE YOU ISTRIKU SAYANGGG !!!!</h1>
+        <img src="lopyu.webp" alt="Happy" />
+        <p>POKOKNYA KITA HARUS NIKAHHHH YAAAA !!!</p>
+        <button class="btn" onclick="nextPage('page5')">Next ➡️</button>
+      </div>
+
+      <div id="page5" class="section">
+        <h1>I have a message for u 💌</h1>
+        <p>Masukkan tanggal jadian kita:<br /></p>
+        <input
+          type="number"
+          id="passInput"
+          class="pass-input"
+          placeholder="ddmmyy"
+        />
+        <br />
+        <button class="btn" onclick="checkPassword()">Open</button>
+        <p
+          id="errorMsg"
+          style="color: red; display: none; font-size: 0.8rem; margin-top: 5px"
+        >
+          Salah wlee :p
+        </p>
+      </div>
+
+      <div id="page6" class="section">
+        <h1>To my amazing istri</h1>
+        <div class="letter-content">
+          Aku bersyukur banget punya eepy dihidupku. dibalik semua pertengkaran
+          kita dan semua sifat-sifatku yang bikin kamu jengkel, aku bener-bener
+          sayang kamu. maafin aku ya kalau kemarin sempet ribut pas mood eepy
+          lagi gabaik, maafin aku udah kaya gitu kemaren. intinya aku beneran
+          bersyukur banget ada kamu. kamu tetep No. 1 di hatiku, selamanya. eepy
+          cantik banget, kalo senyum manis banget, eh ga si, ga pas senyum aja,
+          tapi di semua momen. suka banget disayang sama eepy hehe mwahh mwahh.
+          - Love, Your Hubbby <3
+        </div>
+        <br />
+        <button class="btn" onclick="location.reload()">Replay ↺</button>
+      </div>
+    </div>
+
+    <script>
+      // LOGIC JAVASCRIPT
+
+      // 1. Fungsi Ganti Halaman
+      function nextPage(id) {
+        // Sembunyikan semua section
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.remove("active");
+        });
+        // Tampilkan section tujuan
+        document.getElementById(id).classList.add("active");
+      }
+
+      // 2. Logic Tombol NO (Makin diklik, tombol YES makin besar)
+      let clickCount = 0;
+      const noTexts = [
+        "eepy salah pencet kah??",
+        "eepy ga sayang aku kah?? :(",
+        "pliss sayanggg",
+        "kesempatan terakhir!",
+        "jahat banget :(",
+        "harus sayang pokonya, wlee",
+      ];
+
+      function noClicked() {
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const qImg = document.getElementById("q-img");
+
+        // Ganti teks tombol No
+        if (clickCount < noTexts.length) {
+          noBtn.innerText = noTexts[clickCount];
+        } else {
+          noBtn.innerText = "Yaudah deh...";
+          noBtn.style.display = "none"; // Hilang kalau udah abis kata-kata
+        }
+
+        // Perbesar tombol Yes
+        let scale = 1 + clickCount * 0.5;
+        yesBtn.style.transform = `scale(${scale})`;
+
+        // Opsional: Ganti gambar jadi sedih
+        qImg.src = "sedih.webp";
+
+        clickCount++;
+      }
+
+      // 3. Logic Selesai Pertanyaan (Konfeti)
+      function finishQuestion() {
+        nextPage("page4");
+        // Efek Konfeti
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+      }
+
+      // 4. Logic Password
+      function checkPassword() {
+        const input = document.getElementById("passInput").value;
+        const correctPass = "021125"; // GANTI PASSWORD DISINI
+
+        if (input === correctPass) {
+          nextPage("page6");
+        } else {
+          document.getElementById("errorMsg").style.display = "block";
+          // Goyangkan input (animasi sederhana via CSS atau JS)
+        }
+      }
+    </script>
+  </body>
+</html>
